@@ -1,0 +1,74 @@
+# --- Python classique ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+wheels/
+pip-wheel-metadata/
+
+# pyproject / poetry / pdm
+poetry.lock
+pdm.lock
+.pdm.toml
+
+# --- Environnements virtuels ---
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Tests / coverage / profiling ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+*.lprof
+.mypy_cache/
+.ruff_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Graphviz ---
+*.dot
+*.gv
+*.png
+*.svg
+!doc/**/*.svg
+*.pdf
+
+# --- Binaires / exécutables (projet packer/shellcode) ---
+*.exe
+*.bin
+*.dll
+*.so.*
+*.o
+*.obj
+
+# --- Éditeurs / OS ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Variables d'environnement / secrets ---
+.env
+.env.local
+
+# --- Logs ---
+*.log
+*.gdb_history

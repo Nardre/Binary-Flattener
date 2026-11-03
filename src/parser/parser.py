@@ -65,10 +65,6 @@ def print_block(vm, block):
 
     logger.debug(f"")
 
-
-def dfs(vm, address):
-    return
-
 def show_graph(vm, address, output_filename="cfg.dot"):
     if address not in vm.asmcfgs:
         vm.asmcfgs[address] = vm.mdis.dis_multiblock(address)

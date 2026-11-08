@@ -92,25 +92,17 @@ def __rip_mem_to_loc(vm, instr):
 
 def __jmp_iat(vm, bfs): # FIXME: push don't work
     instr = bfs["instr"]
-    act_ind1, next_ind1 = mex_ind(bfs)
-    loc1 = vm.loc_db.get_or_create_name_location(f"handler_{act_ind1}")
-    vm.loc_db.set_location_offset(loc1, bfs["base_address"] + 0x30 * act_ind1)
-
-    act_ind2, _ = mex_ind(bfs)
-    loc2 = vm.loc_db.get_or_create_name_location(f"handler_{act_ind2}")
-    vm.loc_db.set_location_offset(loc2, bfs["base_address"] + 0x30 * act_ind2)
-
-    push_rip = create_push_loc(vm, f"handler_{next_ind1}")
-    handler_block1 = AsmBlock(vm.loc_db, loc1)
-    handler_block1.lines = [push_rip, instr]
+    act_ind, _ = mex_ind(bfs)
+    loc1 = vm.loc_db.get_or_create_name_location(f"handler_{act_ind}")
+    vm.loc_db.set_location_offset(loc1, bfs["base_address"] + 0x30 * act_ind)
 
     pop_r10 = create_pop_reg(vm, "R10")
-    mov  = create_mov_label_reg(vm, f"ind - _", "R10")
-    jmp  = cached_fromstring(vm, "JMP dispatcher")
-
-    handler_block2 = AsmBlock(vm.loc_db, loc2)
-    handler_block2.lines = [pop_r10, mov, jmp]
-    return [handler_block1, handler_block2]
+    mov = create_mov_label_reg(vm, f"ind - _", "R10")
+    lea = create_lea_reg_loc(vm, "R10", "dispatcher")
+    push = create_push_reg(vm, "R10")
+    handler_block = AsmBlock(vm.loc_db, loc1)
+    handler_block.lines = [pop_r10, mov, lea, push, instr]
+    return handler_block
 
 ##########################################################
 #                   second fonctions                    #
@@ -266,9 +258,6 @@ def create_handlers(vm, flatten_s):
             else:
                 handler_block = _classic_handler_block(vm, bfs)
 
-            if handler_block is not None and type(handler_block) == type([]):
-                handler_blocks.extend(handler_block)
-            else:
-                handler_blocks.append(handler_block)
+            handler_blocks.append(handler_block)
             bfs["is_target"] = False
     return handler_blocks

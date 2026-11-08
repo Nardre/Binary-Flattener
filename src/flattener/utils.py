@@ -30,17 +30,14 @@ def mex_ind(bfs):
     mex_indices = bfs["mex_indices"]
     loc_key = bfs["loc_key"]
     ind = bfs["ind"]
-
     if is_target and loc_key in loc_indices:
         act_ind = loc_indices[loc_key]
         bfs["is_target"] = False
     else:
         act_ind = ind
-
     mex_indices.add(act_ind)
     while ind in mex_indices:
         ind += 1
     next_ind = ind
     bfs["ind"] = next_ind
-
     return act_ind, next_ind

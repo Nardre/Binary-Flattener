@@ -48,3 +48,8 @@ def create_pop_reg(vm, reg, reg_size=64):
     template = cached_fromstring(vm, "POP RAX")
     reg_expr = ExprId(reg, reg_size)
     return clone_and_set(template, {0: reg_expr})
+
+def create_lea_reg_loc(vm, reg, loc, reg_size=64):
+    template = cached_fromstring(vm, f"LEA RAX, QWORD PTR [RIP + {loc} - _]")
+    reg_expr = ExprId(reg, reg_size)
+    return clone_and_set(template, {0: reg_expr})

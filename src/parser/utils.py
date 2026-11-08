@@ -1,4 +1,5 @@
 import argparse
+from logger.logger import logger
 
 def _parse_hex(s):
     return int(s, 0)
@@ -18,4 +19,17 @@ def print_sections(cont):
         print(f"{name:8} RVA={sh.addr:#08x} VSize={sh.size:#x} "
               f"RawOff={sh.offset:#x} RawSize={sh.rawsize:#x}")
 
-
+def contains_rip(instr):
+    def aux(arg):
+        if arg.is_id("RIP"):
+            return True
+        if arg.is_loc() or arg.is_int() or arg.is_id():
+            return False
+        elif arg.is_mem():
+            return aux(arg.ptr)
+        elif arg.is_op():
+            return any([aux(_arg) for _arg in arg.args])
+        else:
+            logger.error(f"{arg} {type(arg)} is unknown")
+            return False
+    return any([aux(arg) for arg in instr.args])

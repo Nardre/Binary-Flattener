@@ -12,9 +12,6 @@ def main():
     vm = VM(filename, start_address, end_address)
 
     logger.info("flattening binary")
-    patches = flatten(vm, 0x400000)
-
-    for addr, data in patches.items():
-        print(hex(addr), data.hex())
+    flatten(vm)
 
     return 0

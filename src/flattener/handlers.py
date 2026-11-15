@@ -48,13 +48,13 @@ def __jcc_handler_block(vm, bfs):
     mov_rax = create_mov_reg_imm(vm, "RAX", next_ind)
     mov_rbx = create_mov_reg_imm(vm, "RBX", jmp_ind)
     cmov = create_cmov(vm, mnemo, "RAX", "RBX")
+    mov  = create_mov_label_reg(vm, f"ind - _", "RAX")
     pop_rbx = create_pop_reg(vm, "RBX")
     pop_rax = create_pop_reg(vm, "RAX")
-    mov  = create_mov_label_reg(vm, f"ind - _", "RAX")
     jmp  = cached_fromstring(vm, "JMP dispatcher")
 
     handler_block = AsmBlock(vm.loc_db, loc)
-    handler_block.lines = [push_rax, push_rbx, mov_rax, mov_rbx, cmov, pop_rbx, pop_rax, mov, jmp]
+    handler_block.lines = [push_rax, push_rbx, mov_rax, mov_rbx, cmov, mov, pop_rbx, pop_rax, jmp]
     return handler_block
 
 def __ret_handler_block(vm, bfs):
@@ -206,10 +206,12 @@ def _get_loc_indices(vm):
 
         # add neighboors
         block = asmcfg.loc_key_to_block(loc_key)
-        q.extendleft([c.loc_key for c in block.bto if c.c_t == AsmConstraint.c_to])
         q.appendleft(block.get_next())
+        q.extendleft([c.loc_key for c in block.bto if c.c_t == AsmConstraint.c_to])
         ind += len(block.lines)
+
     return loc_indices, mex_indices
+
 
 def create_handlers(vm, flatten_s):
     handlers_address = flatten_s["handlers_address"]
@@ -241,14 +243,15 @@ def create_handlers(vm, flatten_s):
         bfs["block"] = asmcfg.loc_key_to_block(bfs["loc_key"])
 
         # add neighboors
-        q.extendleft([c.loc_key for c in bfs["block"].bto if c.c_t == AsmConstraint.c_to])
         q.appendleft(bfs["block"].get_next())
+        q.extendleft([c.loc_key for c in bfs["block"].bto if c.c_t == AsmConstraint.c_to])
 
         # treat node
-        bfs["is_target"] = True
-        for instr in bfs["block"].lines:
+        for i, instr in enumerate(bfs["block"].lines):
             # logger.debug(f"{hex(instr.offset)}: {instr}")
             bfs["instr"] = instr
+            bfs["is_leader"] = True if i == 0 else False
+            bfs["is_terminator"] = True if i == len(bfs["block"].lines)-1 else False
             if contains_rip(instr):
                 handler_block = _rip_handler_block(vm, bfs)
             elif instr.is_subcall():
@@ -259,5 +262,4 @@ def create_handlers(vm, flatten_s):
                 handler_block = _classic_handler_block(vm, bfs)
 
             handler_blocks.append(handler_block)
-            bfs["is_target"] = False
     return handler_blocks

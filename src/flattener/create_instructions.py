@@ -35,6 +35,11 @@ def create_push_reg(vm, reg, reg_size=64):
     reg_expr = ExprId(reg, reg_size)
     return clone_and_set(template, {0: reg_expr})
 
+def create_jmp_loc(vm, loc):
+    # template = cached_fromstring(vm, f"JMP QWORD PTR [RIP + {loc} - _]")
+    template = cached_fromstring(vm, f"JMP {loc}")
+    return clone_instr(template)
+
 def create_push_loc(vm, loc):
     template = cached_fromstring(vm, f"PUSH QWORD PTR [RIP + {loc} - _]")
     return clone_instr(template)

@@ -147,10 +147,14 @@ def _rip_handler_block(vm, bfs):
     return handler_block
 
 def _subcall_handler_block(vm, bfs):
+    if len([c.loc_key for c in bfs["block"].bto if c.c_t == AsmConstraint.c_to]) == 0:
+        # call REG
+        logger.warn(f"indirect call: {bfs['instr']}")
+        return _classic_handler_block(vm, bfs)
+
     loc_indices = bfs["loc_indices"]
     block = bfs["block"]
     act_ind, _ = mex_ind(bfs)
-
     next_ind = loc_indices[block.get_next()]
     call_ind = loc_indices[[c.loc_key for c in bfs["block"].bto if c.c_t == AsmConstraint.c_to][0]]
 

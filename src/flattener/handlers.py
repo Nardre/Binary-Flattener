@@ -91,7 +91,7 @@ def __rip_mem_to_loc(vm, instr):
     return instr, address[0]
 
 def __jmp_iat(vm, bfs): # FIXME: push don't work
-    instr = bfs["instr"]
+    orig = clone_instr(bfs["instr"])
     act_ind, _ = mex_ind(bfs)
     loc1 = vm.loc_db.get_or_create_name_location(f"handler_{act_ind}")
     vm.loc_db.set_location_offset(loc1, bfs["base_address"] + 0x30 * act_ind)
@@ -101,7 +101,7 @@ def __jmp_iat(vm, bfs): # FIXME: push don't work
     lea = create_lea_reg_loc(vm, "R10", "dispatcher")
     push = create_push_reg(vm, "R10")
     handler_block = AsmBlock(vm.loc_db, loc1)
-    handler_block.lines = [pop_r10, mov, lea, push, instr]
+    handler_block.lines = [pop_r10, mov, lea, push, orig]
     return handler_block
 
 ##########################################################

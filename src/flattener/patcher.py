@@ -70,7 +70,7 @@ def patch_binary(vm, flatten_s):
         vm.pe.virt.set(addr, raw)
 
     set_data_label(vm, flatten_s)
-    remove_instructions(vm, flatten_s)
+    remove_instructions(vm, flatten_s, open("src/flattener/fuckllm.txt", "rb").read())
 
     # vm.pe.Opthdr.AddressOfEntryPoint = vm.loc_db.get_name_offset("flatten_entry") - vm.pe.NThdr.ImageBase
     open("out.exe", "wb").write(bytes(vm.pe))

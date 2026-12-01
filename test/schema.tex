@@ -1,0 +1,74 @@
+\documentclass[tikz, border=5mm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \pgfmathsetmacro{\width}{12}
+    \pgfmathsetmacro{\height}{13}
+
+    % grille
+    \draw[help lines, color=gray!100, dashed] (0,0) grid (\width, \height);
+
+    % -1.
+    \draw[->, >=stealth, ultra thick, blue!70] (2, \height-0.5) -- (7.6, \height-0.5);
+    \draw[->, >=stealth, ultra thick, blue!70] (2, \height-0.5) -- (2.9, \height-0.5);
+
+    \node[draw, thick, fill=blue!10, inner sep=8pt] at (1, \height-0.5) {ind: [0, 7]};
+
+    \node[draw, thick, fill=blue!10, inner sep=8pt] at (5, \height-0.5) {$X_{ka}$: x0x1x2x3x4x5x6x7};
+    \node[draw, thick, fill=blue!10, inner sep=8pt] at (10, \height-0.5) {$X_{kb}$: x8x9xAxBxCxDxExF};
+
+
+    % -2.
+    \draw[->, >=stealth, ultra thick, blue!70] (5, \height-1) -- (5, \height-2);
+    \draw[->, >=stealth, ultra thick, blue!70] (10, \height-1) -- (10, \height-2);
+    \draw[->, >=stealth, ultra thick, blue!70] (1, \height-2) -- (1, \height-1);
+
+    % -3.
+    \node[draw, thick, fill=blue!10, inner sep=8pt, minimum width=\width cm - 3 cm]
+                                at (\width/2+1.5, \height-2.5) {$P_0$ LUT; $x \mapsto P_0(x)$};
+    \node[draw, thick, fill=blue!10, inner sep=8pt] at (1, \height-2.5) {ind{-}{-}};
+
+    % -4.
+    \draw[->, >=stealth, ultra thick, blue!70] (\width/2+1.5, \height-3) -- (\width/2+1.5, \height-4);
+
+    % -5.
+    \node[draw, thick, fill=blue!10, inner sep=8pt, minimum width=\width cm - 3 cm]
+            at (\width/2+1.5, \height-4.5) {$f_i$ LUT; $y \mapsto P_{i+1}\circ f_i\circ P_i^{-1}(y)$};
+
+    % -6.
+    \draw[->, >=stealth, ultra thick, blue!70] (\width/2+1.5, \height-5) -- (\width/2+1.5, \height-6);
+    \draw[-, >=stealth, ultra thick, blue!70] (\width/2+1.5, \height-5.5) -- (2.5, \height-5.5);
+    \draw[-, >=stealth, ultra thick, blue!70] (2.5, \height-5.5) -- (2.5, \height-4.5);
+    \draw[->, >=stealth, ultra thick, blue!70] (2.5, \height-4.5) -- (3, \height-4.5);
+
+    % -7.
+    \node[draw, thick, fill=blue!10, inner sep=8pt, minimum width=\width cm - 3 cm]
+                            at (\width/2+1.5, \height-6.5) {$P_n^{-1}$ LUT; $y \mapsto P_n^{-1}(y)$};
+
+    % -8.
+    \draw[->, >=stealth, ultra thick, blue!70] (\width/2+1.5, \height-7) -- (\width/2+1.5, \height-8);
+
+    % -9.
+    \node[draw, thick, fill=blue!10, inner sep=8pt, minimum width=\width cm - 3 cm]
+                at (\width/2+1.5, \height-8.5) {$f_{x0} \oplus f_{x1} \oplus f_{x2} \oplus f_{x3} \oplus
+                                                f_{x4} \oplus f_{x5} \oplus f_{x6} \oplus f_{x7}$};
+    % -10.
+    \draw[->, >=stealth, ultra thick, blue!70] (\width/2+1.5, \height-9) -- (\width/2+1.5, \height-10);
+
+    % 2.
+    \node[draw, thick, fill=blue!10, inner sep=8pt] at (\width/2+1.5, 2.5) {\texttt{0b00101100 << ind}};
+
+    % 1.
+    \draw[->, >=stealth, ultra thick, blue!70] (\width/2+1.5, 2) -- (\width/2+1.5, 1);
+
+    % 0.
+    \node[draw, thick, fill=blue!10, inner sep=8pt] at (\width/2+1.5, 0.5) {offset: 0x00001444};
+    \draw[-, >=stealth, ultra thick, blue!70] (\width/2-0.5, 0.5) -- (1, 0.5);
+    \draw[->, >=stealth, ultra thick, blue!70] (1, 0.5) -- (1, \height-3);
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,1 @@
+pdflatex schema.tex && rm schema.log schema.aux && firefox schema.pdf && clear && ls

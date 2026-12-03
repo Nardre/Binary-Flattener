@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 from logger.logger import logger
-from flattener.create_instructions import *
+from flattener.utils.create_instructions import *
 from pwn import p64
 
 def create_data_label(vm, flatten_s):

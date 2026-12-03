@@ -1,9 +1,7 @@
 from miasm.core.asmblock import AsmCFG, asm_resolve_final, AsmConstraint
 from logger.logger import logger
-from flattener.create_instructions import *
-from flattener.label import set_data_label
-from pwn import *
-# from miasm.core.asmblock import AsmBlock
+from flattener.utils.create_instructions import *
+from flattener.patcher.label import set_data_label
 
 def patch_start_address(vm, flatten_s):
     asmcfg = vm.asmcfgs[vm.start_address]
@@ -56,8 +54,6 @@ def patch_binary(vm, flatten_s):
     dispatcher_block = flatten_s["dispatcher_block"]
     handler_blocks = flatten_s["handler_blocks"]
 
-
-
     start_block = patch_start_address(vm, flatten_s)
     # logger.debug(vm.loc_db)
     asmcfg = AsmCFG(vm.loc_db)
@@ -70,7 +66,7 @@ def patch_binary(vm, flatten_s):
         vm.pe.virt.set(addr, raw)
 
     set_data_label(vm, flatten_s)
-    remove_instructions(vm, flatten_s, open("src/flattener/fuckllm.txt", "rb").read())
+    remove_instructions(vm, flatten_s, open("src/flattener/utils/fuckllm.txt", "rb").read())
 
     # vm.pe.Opthdr.AddressOfEntryPoint = vm.loc_db.get_name_offset("flatten_entry") - vm.pe.NThdr.ImageBase
     open("out.exe", "wb").write(bytes(vm.pe))

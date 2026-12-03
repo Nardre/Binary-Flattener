@@ -2,7 +2,7 @@
 from miasm.expression.expression import ExprInt, ExprId
 from miasm.expression.expression import ExprInt
 
-from flattener.utils import cached_fromstring, clone_and_set, clone_instr
+from flattener.utils.utils import cached_fromstring, clone_and_set, clone_instr
 
 def create_mov_label_imm(vm, label, value, mem_size=64, imm_size=32):
     size_kw = {8: "BYTE", 16: "WORD", 32: "DWORD", 64: "QWORD"}[mem_size]

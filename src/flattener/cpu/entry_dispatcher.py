@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 from miasm.core.parse_asm import parse_txt
-from flattener.create_instructions import *
+from flattener.utils.create_instructions import *
 
 def create_entry_dispatcher(vm, flatten_s):
     flatten_entry_address = flatten_s["flatten_entry_address"]

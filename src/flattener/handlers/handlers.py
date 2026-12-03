@@ -1,12 +1,12 @@
 #!/usr/bin/env p__jmp_handler_blockython
 from miasm.core.asmblock import AsmBlock, AsmConstraint
+from miasm.expression.expression import ExprId, ExprInt, ExprMem, ExprLoc
+from miasm.expression.simplifications import expr_simp
 
 from collections import deque
 from logger.logger import logger
-from miasm.expression.expression import ExprId, ExprInt, ExprMem, ExprLoc
-from miasm.expression.simplifications import expr_simp
-from flattener.create_instructions import *
-from flattener.utils import clone_instr, mex_ind
+from flattener.utils.create_instructions import *
+from flattener.utils.utils import clone_instr, mex_ind
 from parser.utils import contains_rip
 
 ##########################################################

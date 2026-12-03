@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 from logger.logger import logger
-from flattener.section import create_section
-from flattener.label import create_data_label
-from flattener.entry_dispatcher import create_entry_dispatcher
-from flattener.handlers import create_handlers
-from flattener.patcher import patch_binary
-from flattener.utils import va
+from flattener.patcher.section import create_section
+from flattener.patcher.label import create_data_label
+from flattener.cpu.entry_dispatcher import create_entry_dispatcher
+from flattener.handlers.handlers import create_handlers
+from flattener.patcher.patcher import patch_binary
+from flattener.utils.utils import va
 
 ############################################################################
 # fixed .bss   size=0x1e0  rawsize=0x0; use rawsize instead of size.
@@ -49,4 +49,3 @@ def flatten(vm):
 
     logger.info("Patching binary")
     patch_binary(vm, flatten_s)
-

@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 from logger.logger import logger
-from flattener.create_instructions import *
+from flattener.utils.create_instructions import *
 
 def create_section(vm, flatten_s):
     flatten_size = flatten_s["flatten_size"]

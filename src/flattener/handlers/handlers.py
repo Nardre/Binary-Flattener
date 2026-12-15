@@ -90,7 +90,7 @@ def __rip_mem_to_loc(vm, instr):
     instr.args = [a.visit(cb) for a in instr.args]
     return instr, address[0]
 
-def __jmp_iat(vm, bfs): # FIXME: push don't work
+def __jmp_iat(vm, bfs):
     orig = clone_instr(bfs["instr"])
     act_ind, _ = mex_ind(bfs)
     loc1 = vm.loc_db.get_or_create_name_location(f"handler_{act_ind}")

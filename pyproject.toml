@@ -8,6 +8,8 @@ version = "0.1.0"
 requires-python = ">=3.9,<3.14"
 dependencies = [
     "miasm @ git+https://github.com/cea-sec/miasm.git",
+    "colorlog",
+    "pwntools",
 ]
 
 [tool.setuptools.packages.find]

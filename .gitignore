@@ -50,7 +50,7 @@ htmlcov/
 *.pdf
 
 # --- Binaires / exécutables (projet packer/shellcode) ---
-*.exe
+# *.exe
 *.bin
 *.dll
 *.so.*

@@ -1,5 +1,8 @@
 # flattenProtect
 
+## Exemple
+./main.py src/executable/prologin.exe --start 0x004016c0
+
 ## Problems
 modify miasm/miasm/arch/x86/arch.py
 ```

@@ -1,5 +1,8 @@
 # Binary Flattener
 
+## Write up
+More information here: https://nardre.com/Project/Binary-Flattener
+
 ## Installation
 
 ```bash

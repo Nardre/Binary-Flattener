@@ -18,11 +18,10 @@ Shdr.data = property(get_data_fixed, Shdr.data.fset)
 ############################################################################
 
 def flatten(vm):
-    flatten_s = {"flatten_size": 0x10000,
-                 "source_size": 0x4000}
+    flatten_s = {}
 
     logger.info("Creating sections")
-    flatten_section, source_section = create_section(vm, flatten_s)
+    flatten_section, source_section = create_section(vm)
     flatten_s["flatten_section"] = flatten_section
     flatten_s["flatten_source"] = source_section
 
